@@ -108,6 +108,36 @@ namespace RetroCoreFit
             });
         }
 
+        public RequestBuilder Get(string url) => Append(this, (@this) => {
+            @this.Method = HttpMethod.Post;
+            @this.RequestUri = new Uri(@this.RequestUri, url);
+            return @this;
+        });
+
+        public RequestBuilder Post(string url) => Append(this, (@this) => {
+            @this.Method = HttpMethod.Post;
+            @this.RequestUri = new Uri(@this.RequestUri, url);
+            return @this;
+        });
+
+        public RequestBuilder Put(string url) => Append(this, (@this) => {
+            @this.Method = HttpMethod.Put;
+            @this.RequestUri = new Uri(@this.RequestUri, url);
+            return @this;
+        });
+
+        public RequestBuilder Patch(string url) => Append(this, (@this) => {
+            @this.Method = new HttpMethod("PATCH");
+            @this.RequestUri = new Uri(@this.RequestUri, url);
+            return @this;
+        });
+        public RequestBuilder Delete(string url) => Append(this, (@this) => {
+            @this.Method = HttpMethod.Delete;
+            @this.RequestUri = new Uri(@this.RequestUri, url);
+            return @this;
+        });
+
+
         public RequestBuilder Post() => Append(this, (@this) => {
             @this.Method = HttpMethod.Post;
             return @this;

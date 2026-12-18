@@ -11,6 +11,10 @@ jobs:
 
     runs-on: ubuntu-latest
 
+    permissions:
+      id-token: write  # enable GitHub OIDC token issuance for this job
+      contents: write  # enable create tag 
+
     steps:
     - uses: actions/checkout@v2
       with:
